@@ -1,0 +1,26 @@
+# Enable mod_rewrite
+RewriteEngine On
+
+# Set the base directory
+RewriteBase /Kundett/
+
+# Prevent access to sensitive files
+<Files "config.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "db_setup.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "password_generator.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<FilesMatch "^functions/">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
